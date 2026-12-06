@@ -540,7 +540,7 @@ html:not(.js) .road li { color: var(--ink); }
   .hero-shade {
     background:
       linear-gradient(180deg, rgba(10,20,23,.6) 0%, rgba(10,20,23,0) 16%),
-      linear-gradient(0deg, rgba(10,20,23,1) 0%, rgba(10,20,23,.94) 45%, rgba(10,20,23,.55) 68%, rgba(10,20,23,0) 88%);
+      linear-gradient(0deg, rgba(10,20,23,1) 0%, rgba(10,20,23,.94) 45%, rgba(10,20,23,.6) 66%, rgba(10,20,23,.38) 82%, rgba(10,20,23,0) 96%);
   }
   .hero-lede { font-size: 1.0625rem; margin: 1.1rem 0 1.5rem; }
   .hero-title { font-size: clamp(2.3rem, 11.5vw, 3.6rem); }
@@ -884,3 +884,16 @@ html:not(.js) .road li { color: var(--ink); }
 @media (max-width: 520px) {
   .foot-cols > div:nth-child(3) { grid-column: 1 / -1; }
 }
+
+/* tablets: the hero copy sits higher than on desktop, so the shade reaches further up behind it */
+@media (min-width: 521px) and (max-width: 1100px) {
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(10,20,23,.6) 0%, rgba(10,20,23,0) 16%),
+      linear-gradient(0deg, rgba(10,20,23,1) 0%, rgba(10,20,23,.92) 40%, rgba(10,20,23,.6) 66%, rgba(10,20,23,0) 90%),
+      linear-gradient(90deg, rgba(10,20,23,.5) 0%, rgba(10,20,23,0) 60%);
+  }
+}
+/* the small gold kicker and the lede stay legible over busy crowd photos */
+.hero-kicker, .phero-kicker { text-shadow: 0 1px 2px rgba(0,0,0,.8), 0 0 14px rgba(10,20,23,.95), 0 0 32px rgba(10,20,23,.9); }
+.hero-lede, .phero-lede { text-shadow: 0 1px 2px rgba(0,0,0,.5), 0 0 18px rgba(10,20,23,.8); }
