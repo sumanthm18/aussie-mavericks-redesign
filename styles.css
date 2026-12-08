@@ -897,3 +897,5 @@ html:not(.js) .road li { color: var(--ink); }
 /* the small gold kicker and the lede stay legible over busy crowd photos */
 .hero-kicker, .phero-kicker { text-shadow: 0 1px 2px rgba(0,0,0,.8), 0 0 14px rgba(10,20,23,.95), 0 0 32px rgba(10,20,23,.9); }
 .hero-lede, .phero-lede { text-shadow: 0 1px 2px rgba(0,0,0,.5), 0 0 18px rgba(10,20,23,.8); }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

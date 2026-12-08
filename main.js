@@ -112,12 +112,15 @@
     });
   }
 
-  /* ---------- contact forms: compose an email to the club ----------
-     The site has no form backend yet, so the form opens the visitor's email app
-     with the message filled in, addressed to the club's published address. */
+  /* ---------- contact forms: save to the club's Google Sheet ----------
+     Each enquiry is posted to a Google Apps Script web app that adds a row to the
+     "Aussie Mavericks website enquiries" sheet (tools/enquiries.gs). Until that web
+     app's URL is set below, the form falls back to opening the visitor's email app. */
+  const FORM_ENDPOINT = '';
   $$('.js-mail-form').forEach(form => {
     const note = $('.form-note', form);
-    form.addEventListener('submit', e => {
+    const btn = $('button[type="submit"]', form);
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const name = form.elements.name, email = form.elements.email;
       const nameOk = !!name.value.trim(), emailOk = !!email.value && email.validity.valid;
@@ -126,8 +129,25 @@
       if (!nameOk) { note.className = 'form-note err'; note.textContent = 'Add your name so the Mavericks know who to reply to.'; name.focus(); return; }
       if (!emailOk) { note.className = 'form-note err'; note.textContent = 'That email doesn’t look complete. Check it and send again.'; email.focus(); return; }
       const as = (form.elements.as && form.elements.as.value) || 'Visitor';
+      const msg = (form.elements.msg && form.elements.msg.value.trim()) || '';
+      if (form.elements.company && form.elements.company.value) return; // spam trap
+      if (FORM_ENDPOINT) {
+        btn.disabled = true; note.className = 'form-note'; note.textContent = 'Sending…';
+        try {
+          const data = new URLSearchParams({ as, name: name.value.trim(), email: email.value.trim(), msg, page: location.pathname });
+          await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data });
+          form.reset();
+          note.className = 'form-note';
+          note.textContent = 'Thanks! Your message is with the Mavericks team. We’ll reply by email.';
+        } catch (err) {
+          note.className = 'form-note err';
+          note.innerHTML = `That didn’t send. Please email us at <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
+        }
+        btn.disabled = false;
+        return;
+      }
       const subject = `${as} enquiry from ${name.value.trim()}`;
-      const body = `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nGetting in touch as: ${as}\n\n${(form.elements.msg && form.elements.msg.value.trim()) || ''}`;
+      const body = `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nGetting in touch as: ${as}\n\n${msg}`;
       window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       note.className = 'form-note';
       note.innerHTML = `Your email app should open with the message ready to send. If it doesn’t, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
