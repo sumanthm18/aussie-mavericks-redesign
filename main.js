@@ -116,7 +116,7 @@
      Each enquiry is posted to a Google Apps Script web app that adds a row to the
      "Aussie Mavericks website enquiries" sheet (tools/enquiries.gs). Until that web
      app's URL is set below, the form falls back to opening the visitor's email app. */
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://script.google.com/a/macros/devstrum.com/s/AKfycbz7DkK8lbWpisMbY_u_0ZjqOps3tx2UtgOJVsMrnYWZniHOJrXGUppftC1nSpwMjZH1PA/exec';
   $$('.js-mail-form').forEach(form => {
     const note = $('.form-note', form);
     const btn = $('button[type="submit"]', form);
